@@ -6,7 +6,7 @@ Petrol prices in Pakistan now change almost daily, and pump short-measure means 
 
 - **Live demo:** https://abbasmomand98-jpg.github.io/petrolpak-petrol-price-litre-checker/
 - **Code:** https://github.com/abbasmomand98-jpg/petrolpak-petrol-price-litre-checker
-- **Full case study:** BEHANCE_URL_PLACEHOLDER
+- **Full case study:** https://www.behance.net/gallery/260562209/PetrolPak-Petrol-Price-Litre-Checker-(UX-Concept)
 
 ## The four tabs
 
