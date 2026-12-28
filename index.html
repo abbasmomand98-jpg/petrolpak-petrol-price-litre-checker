@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetrolPak — Petrol Price &amp; Litre Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">P</span> PetrolPak</div>
+  <p class="tagline">Rs 305 a litre. 9.5 litres for 10. — petrol price &amp; litre checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — Shahid Mehmood, 34, Lahore delivery rider, his sample riding (1,200 km/month at 45 km/litre) and the sample 5% short fill are sample data for this UX concept demo. Petrol Rs 305/litre and diesel Rs 314/litre are OGRA notified maximum ex-depot prices for 25–28 Dec 2026; today, 28 Dec 2026, is the last day of this window. The Lahore pump-kit claims are allegations under investigation. Unofficial concept, not affiliated with OGRA.</p>
+</header>
+
+<nav class="tabs" aria-label="PetrolPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-rates" class="tab-btn" data-tab="rates">Rates</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — RUPEES PAID / RATE = LITRES DUE</p>
+    <h2>Rs 305 a litre. 9.5 litres for 10.</h2>
+    <p class="hint">Sample fill: Rs 3,050 paid at Rs 305/litre (OGRA, 25–28 Dec 2026) should buy 10 litres; 9.5 litres received is 0.5 litre short — Rs 152.50 lost, an effective Rs 321.05/litre. Enter your rupees, the litres shown and today's rate.</p>
+    <div class="verify-row">
+      <label>Rupees paid (Rs)
+        <input id="check-paid" type="number" min="0" step="1" value="3050">
+      </label>
+      <label>Litres shown / received
+        <input id="check-litres" type="number" min="0" step="0.1" value="9.5">
+      </label>
+      <label>Rate (Rs/litre, today)
+        <input id="check-rate" type="number" min="0" step="1" value="305">
+      </label>
+      <button id="check-btn">Check the litres</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert warn"><strong>SHORT? PHOTOGRAPH THE DISPLAY BEFORE YOU RIDE OFF</strong><p>Meter starts at zero, watch the whole fill, printed receipt with litres, photograph the display, note station, date and dispenser. Complaints: OGRA 0800-77733 / complaint.ogra.org.pk; suspected digital tampering: NCCIA on 1799.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">PLANNER — A MONTH OF FUEL, PRICED HONESTLY</p>
+    <h2>Rs 8,133 a month. Rs 407 lost to 5%.</h2>
+    <p class="hint">Shahid Mehmood, 34, Lahore delivery rider (sample): 1,200 km/month at 45 km/litre = 26.67 litres = Rs 8,133/month at Rs 305. Short measure on every fill: 3% loses Rs 244/month, 5% loses Rs 407/month (Rs 4,880/year), 10% loses Rs 813/month. Change the riding or rate to re-price.</p>
+    <div class="verify-row">
+      <label>Kilometres / month (sample)
+        <input id="plan-km" type="number" min="0" step="10" value="1200">
+      </label>
+      <label>Bike average (km/litre, sample)
+        <input id="plan-avg" type="number" min="0" step="1" value="45">
+      </label>
+      <label>Rate (Rs/litre)
+        <input id="plan-rate" type="number" min="0" step="1" value="305">
+      </label>
+      <button id="plan-btn">Price the month</button>
+    </div>
+    <div id="plan-result"></div>
+    <h3>Before-you-pay checklist — 7 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>SHAHID MEHMOOD, 34, LAHORE — DELIVERY RIDER (SAMPLE)</strong><p>Rs 8,133/month of petrol at Rs 305. A 5% short measure quietly takes Rs 407 of it every month — Rs 4,880 a year of fuel never received.</p></div>
+  </section>
+
+  <section class="card" id="section-rates" style="display:none">
+    <p class="eyebrow">RATES — DATED OGRA RATES, DAILY REVIEW</p>
+    <h2>Daily prices now. Check today's board.</h2>
+    <p class="hint">Petrol Rs 305/litre, diesel Rs 314/litre, 25–28 Dec 2026 (petrol up Rs 2 from Rs 303; diesel unchanged) — today, 28 Dec, is the last day of this window, and the next revision is expected 28 Dec setting the rate from 29 Dec. The federal cabinet approved a changed pricing mechanism on 30 Oct 2026; OGRA now publishes daily notified maximum ex-depot prices.</p>
+    <h3>Dated rates</h3>
+    <div id="rates-list"></div>
+    <h3>What a fill costs at today's rates</h3>
+    <div id="trend-list"></div>
+    <div class="alert warn"><strong>OLD RATE ON THE BOARD?</strong><p>With daily revisions, yesterday's rate is a trap. Petrol Rs 305 / diesel Rs 314 runs 25–28 Dec 2026 — if the board shows anything else today, ask why before you fill.</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · PUMP QUIZ</p>
+    <h2>Spot the trap. Before you ride off.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means no short measure, stale rate or distraction trick can fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>RS 305 A LITRE. CHECK BEFORE YOU PAY.</strong><p>Rate, zero, litres, receipt — four checks before the money leaves your hand. OGRA 0800-77733; suspected tampering NCCIA 1799. (Shahid Mehmood and the sample fill are sample.)</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>PetrolPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with OGRA. Shahid Mehmood, his riding and the sample fill are sample data. OGRA rates dated 25–28 Dec 2026; Lahore raid claims are allegations under investigation, as labelled.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
